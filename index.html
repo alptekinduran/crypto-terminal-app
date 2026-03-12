@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1020" />
+    <title>Crypto News Terminal</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Trade amaçlı haber akışı</p>
+        <h1>Crypto News Terminal</h1>
+      </div>
+      <div class="actions">
+        <button id="installBtn" class="ghost hidden">Ana ekrana ekle</button>
+        <button id="notifyBtn">Bildirim aç</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <section class="panel">
+          <h2>Filtre</h2>
+          <label>
+            Arama
+            <input id="searchInput" type="search" placeholder="BTC, ETF, Binance..." />
+          </label>
+          <label>
+            Sembol / kaynak
+            <input id="onlyInput" type="search" placeholder="BTC ya da CoinDesk" />
+          </label>
+          <div class="inline-buttons">
+            <button id="refreshBtn">Yenile</button>
+            <button id="testBtn" class="ghost">Test bildirimi</button>
+          </div>
+        </section>
+
+        <section class="panel smalltext">
+          <h2>Durum</h2>
+          <div id="statusBox">Yükleniyor...</div>
+          <p>
+            iPhone'da push için siteyi Safari'den açıp ana ekrana eklemek daha güvenli çalışır.
+          </p>
+        </section>
+      </aside>
+
+      <section class="content">
+        <div class="panel feed-header">
+          <div>
+            <h2>Öncelikli akış</h2>
+            <p id="metaText">Kaynaklar taranıyor...</p>
+          </div>
+          <span class="badge" id="countBadge">0 haber</span>
+        </div>
+        <div id="newsList" class="news-list"></div>
+      </section>
+    </main>
+
+    <template id="newsItemTemplate">
+      <article class="news-card">
+        <div class="news-main">
+          <div class="news-topline">
+            <span class="source"></span>
+            <span class="time"></span>
+            <span class="score"></span>
+          </div>
+          <a class="title" target="_blank" rel="noopener noreferrer"></a>
+          <p class="summary"></p>
+          <div class="chips"></div>
+        </div>
+      </article>
+    </template>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
